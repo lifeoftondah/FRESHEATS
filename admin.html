@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FreshEats Admin</title>
+    <link rel="stylesheet" href="css/style.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body class="admin-body">
+
+    <!-- LOGIN -->
+    <div id="adminLogin" style="display:flex;align-items:center;justify-content:center;min-height:100vh;background:#f0f2f5;">
+        <div class="auth-card" style="max-width:380px;">
+            <div class="auth-logo">🔐</div>
+            <h2>Admin Login</h2>
+            <p>FreshEats Dashboard</p>
+            <form onsubmit="adminLogin(event)" style="text-align:left;margin-top:1.5rem;">
+                <div class="form-group">
+                    <label>Email</label>
+                    <input type="email" id="adminEmail" placeholder="lifeoftondah567@gmail.com" required>
+                </div>
+                <div class="form-group">
+                    <label>Password</label>
+                    <input type="password" id="adminPassword" placeholder="Enter your password" required>
+                </div>
+                <button type="submit" class="btn-primary" style="width:100%">Login to Dashboard</button>
+            </form>
+            <div id="adminLoginError" class="form-error" style="display:none;margin-top:1rem;">❌ Invalid credentials.</div>
+            <p style="margin-top:1rem;font-size:0.8rem;color:var(--gray);text-align:center;">Default password: <strong>fresheats2024</strong></p>
+        </div>
+    </div>
+
+    <!-- DASHBOARD -->
+    <div id="adminDashboard" style="display:none;">
+        <div class="admin-wrapper">
+
+            <aside class="admin-sidebar">
+                <h2>🍽️ FreshEats<br><small style="font-size:0.75rem;font-weight:400;">Admin Panel</small></h2>
+                <ul class="admin-nav">
+                    <li><a href="#" class="active" onclick="showSection('orders',this)">📋 Orders</a></li>
+                    <li><a href="#" onclick="showSection('analytics',this)">📊 Analytics</a></li>
+                    <li><a href="#" onclick="showSection('inventory',this)">📦 Inventory <span id="lowStockBadge" style="display:none;background:#dc3545;color:white;border-radius:10px;padding:1px 6px;font-size:0.75rem;margin-left:4px;"></span></a></li>
+                    <li><a href="#" onclick="showSection('menu',this)">🍔 Menu Prices</a></li>
+                    <li><a href="#" onclick="showSection('customers',this)">👥 Customers</a></li>
+                    <li><a href="#" onclick="showSection('messages',this)">✉️ Messages</a></li>
+                    <li style="margin-top:1rem;padding-top:1rem;border-top:1px solid #444;">
+                        <a href="index.html" style="color:#aaa;">🌐 View Site</a>
+                    </li>
+                    <li><a href="#" onclick="adminLogout()" style="color:#ff6b6b;">🚪 Logout</a></li>
+                </ul>
+            </aside>
+
+            <main class="admin-main">
+                <div class="admin-header">
+                    <h1 id="sectionTitle">📋 Orders</h1>
+                    <div style="display:flex;gap:1rem;align-items:center;">
+                        <button class="btn-sm btn-confirm" onclick="exportCSV()">⬇ CSV</button>
+                        <button class="btn-sm btn-done"    onclick="exportPDF()">🖨 PDF</button>
+                        <span id="adminUserName" style="color:var(--gray);font-size:0.9rem;"></span>
+                    </div>
+                </div>
+
+                <!-- STATS -->
+                <div class="admin-stats">
+                    <div class="stat-card"><div class="stat-icon">📦</div><div class="stat-num" id="statTotal">0</div><div class="stat-label">Total Orders</div></div>
+                    <div class="stat-card"><div class="stat-icon">⏳</div><div class="stat-num" id="statPending">0</div><div class="stat-label">Pending</div></div>
+                    <div class="stat-card"><div class="stat-icon">✅</div><div class="stat-num" id="statDone">0</div><div class="stat-label">Completed</div></div>
+                    <div class="stat-card"><div class="stat-icon">💰</div><div class="stat-num" id="statRevenue">0</div><div class="stat-label">Revenue (GH₵)</div></div>
+                </div>
+
+                <!-- ORDERS -->
+                <div id="section-orders" class="admin-section">
+                    <h2>All Orders</h2>
+                    <div id="ordersContainer"><p style="color:var(--gray);">Loading...</p></div>
+                </div>
+
+                <!-- ANALYTICS -->
+                <div id="section-analytics" class="admin-section" style="display:none;">
+                    <h2>📊 Sales Analytics</h2>
+                    <div id="analyticsContainer"></div>
+                </div>
+
+                <!-- INVENTORY -->
+                <div id="section-inventory" class="admin-section" style="display:none;">
+                    <h2>📦 Inventory Management</h2>
+                    <p style="color:var(--gray);margin-bottom:1rem;">Items with ≤10 units show a red alert.</p>
+                    <div id="inventoryContainer"></div>
+                </div>
+
+                <!-- MENU PRICES -->
+                <div id="section-menu" class="admin-section" style="display:none;">
+                    <h2>🍔 Menu Prices</h2>
+                    <div class="menu-admin-grid" id="menuAdminGrid"></div>
+                </div>
+
+                <!-- CUSTOMERS -->
+                <div id="section-customers" class="admin-section" style="display:none;">
+                    <h2>👥 Customer Management</h2>
+                    <div id="customersContainer"><p style="color:var(--gray);">Loading...</p></div>
+                </div>
+
+                <!-- MESSAGES -->
+                <div id="section-messages" class="admin-section" style="display:none;">
+                    <h2>✉️ Customer Messages</h2>
+                    <div class="messages-list" id="messagesContainer"></div>
+                </div>
+
+            </main>
+        </div>
+    </div>
+
+    <script src="js/admin.js"></script>
+    <script>
+        // Override showSection to also load inventory/analytics on demand
+        const _showSection = showSection;
+        function showSection(name, el) {
+            _showSection(name, el);
+            if (name === 'inventory') loadInventory();
+            if (name === 'analytics') renderCharts();
+            if (name === 'customers') loadCustomers();
+        }
+    </script>
+</body>
+</html>

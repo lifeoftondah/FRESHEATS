@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="manifest" href="/manifest.json">
+    <meta name="theme-color" content="#e74c3c">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="default">
+    <meta name="apple-mobile-web-app-title" content="FreshEats">
+    <link rel="apple-touch-icon" href="/icons/icon-192.png">
+    <title>FreshEats - Register</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="auth-page">
+
+    <nav class="navbar">
+        <div class="logo">🍽️ FreshEats</div>
+        <ul class="nav-links" id="navLinks">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="menu.html">Menu</a></li>
+            <li><a href="contact.html">Contact</a></li>
+            <li><a href="login.html" class="btn-nav">Login</a></li>
+        </ul>
+        <div class="hamburger" onclick="toggleMenu()">☰</div>
+    </nav>
+
+    <section class="auth-section">
+        <div class="auth-card">
+            <div class="auth-logo">🍽️</div>
+            <h2>Create Account</h2>
+            <p>Join FreshEats and start ordering today</p>
+
+            <form id="registerForm" onsubmit="handleRegister(event)">
+                <div class="form-group">
+                    <label>Full Name</label>
+                    <input type="text" id="regName" placeholder="John Doe" required>
+                </div>
+                <div class="form-group">
+                    <label>Email Address</label>
+                    <input type="email" id="regEmail" placeholder="john@example.com" required>
+                </div>
+                <div class="form-group">
+                    <label>Phone Number</label>
+                    <input type="tel" id="regPhone" placeholder="0500247571">
+                </div>
+                <div class="form-group">
+                    <label>Password</label>
+                    <input type="password" id="regPassword" placeholder="Min. 6 characters" required minlength="6">
+                </div>
+                <div class="form-group">
+                    <label>Confirm Password</label>
+                    <input type="password" id="regConfirm" placeholder="Repeat your password" required>
+                </div>
+                <div class="form-group">
+                    <label><input type="checkbox" required> I agree to the <a href="#">Terms & Conditions</a></label>
+                </div>
+                <button type="submit" class="btn-primary" style="width:100%">Create Account</button>
+            </form>
+
+            <div id="registerError" class="form-error" style="display:none"></div>
+            <div id="registerSuccess" class="form-success" style="display:none">
+                ✅ Account created! <a href="login.html">Login now</a>
+            </div>
+
+            <div class="auth-footer">
+                Already have an account? <a href="login.html">Login here</a>
+            </div>
+        </div>
+    </section>
+
+    <script src="js/main.js"></script>
+    <script src="js/user.js"></script>
+    <script>
+        if ('serviceWorker' in navigator) navigator.serviceWorker.register('/sw.js');
+    </script>
+    <script src="js/ai-chat.js"></script>
+    <script src="js/chatbot.js"></script>
+</body>
+</html>

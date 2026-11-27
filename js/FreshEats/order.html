@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="manifest" href="/manifest.json">
+    <meta name="theme-color" content="#e74c3c">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="default">
+    <meta name="apple-mobile-web-app-title" content="FreshEats">
+    <link rel="apple-touch-icon" href="/icons/icon-192.png">
+    <title>FreshEats - Order Online</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+    <nav class="navbar">
+        <div class="logo">🍽️ FreshEats</div>
+        <ul class="nav-links" id="navLinks">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="about.html">About</a></li>
+            <li><a href="menu.html">Menu</a></li>
+            <li><a href="gallery.html">Gallery</a></li>
+            <li><a href="pricing.html">Pricing</a></li>
+            <li><a href="contact.html">Contact</a></li>
+        </ul>
+        <div class="hamburger" onclick="toggleMenu()">☰</div>
+    </nav>
+
+    <section class="page-header">
+        <h1>🛒 Order Online</h1>
+        <p>Pick your items and we'll confirm your order</p>
+    </section>
+
+    <!-- ORDER SECTION -->
+    <section class="order-section">
+        <div class="order-layout">
+
+            <!-- MENU ITEMS TO ORDER -->
+            <div class="order-menu">
+                <h2>Choose Your Items</h2>
+
+                <div class="order-category">
+                    <h3>🥗 Starters</h3>
+                    <div class="order-item">
+                        <div class="order-item-info">
+                            <span class="order-emoji">🥗</span>
+                            <div>
+                                <strong>Garden Salad</strong>
+                                <p>GH₵45.00</p>
+                            </div>
+                        </div>
+                        <div class="qty-control">
+                            <button onclick="changeQty('garden-salad', -1)">−</button>
+                            <span id="qty-garden-salad">0</span>
+                            <button onclick="changeQty('garden-salad', 1)">+</button>
+                        </div>
+                    </div>
+                    <div class="order-item">
+                        <div class="order-item-info">
+                            <span class="order-emoji">🍲</span>
+                            <div>
+                                <strong>Tomato Soup</strong>
+                                <p>GH₵38.00</p>
+                            </div>
+                        </div>
+                        <div class="qty-control">
+                            <button onclick="changeQty('tomato-soup', -1)">−</button>
+                            <span id="qty-tomato-soup">0</span>
+                            <button onclick="changeQty('tomato-soup', 1)">+</button>
+                        </div>
+                    </div>
+                    <div class="order-item">
+                        <div class="order-item-info">
+                            <span class="order-emoji">🧆</span>
+                            <div>
+                                <strong>Chicken Wings</strong>
+                                <p>GH₵65.00</p>
+                            </div>
+                        </div>
+                        <div class="qty-control">
+                            <button onclick="changeQty('chicken-wings', -1)">−</button>
+                            <span id="qty-chicken-wings">0</span>
+                            <button onclick="changeQty('chicken-wings', 1)">+</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="order-category">
+                    <h3>🍽️ Main Course</h3>
+                    <div class="order-item">
+                        <div class="order-item-info">
+                            <span class="order-emoji">🍔</span>
+                            <div>
+                                <strong>Classic Burger</strong>
+                                <p>GH₵55.00</p>
+                            </div>
+                        </div>
+                        <div class="qty-control">
+                            <button onclick="changeQty('classic-burger', -1)">−</button>
+                            <span id="qty-classic-burger">0</span>
+                            <button onclick="changeQty('classic-burger', 1)">+</button>
+                        </div>
+                    </div>
+                    <div class="order-item">
+                        <div class="order-item-info">
+                            <span class="order-emoji">🍕</span>
+                            <div>
+                                <strong>Margherita Pizza</strong>
+                                <p>GH₵85.00</p>
+                            </div>
+                        </div>
+                        <div class="qty-control">
+                            <button onclick="changeQty('margherita-pizza', -1)">−</button>
+                            <span id="qty-margherita-pizza">0</span>
+                            <button onclick="changeQty('margherita-pizza', 1)">+</button>
+                        </div>
+                    </div>
+                    <div class="order-item">
+                        <div class="order-item-info">
+                            <span class="order-emoji">🍝</span>
+                            <div>
+                                <strong>Pasta Carbonara</strong>
+                                <p>GH₵70.00</p>
+                            </div>
+                        </div>
+                        <div class="qty-control">
+                            <button onclick="changeQty('pasta-carbonara', -1)">−</button>
+                            <span id="qty-pasta-carbonara">0</span>
+                            <button onclick="changeQty('pasta-carbonara', 1)">+</button>
+                        </div>
+                    </div>
+                    <div class="order-item">
+                        <div class="order-item-info">
+                            <span class="order-emoji">🥩</span>
+                            <div>
+                                <strong>Grilled Steak</strong>
+                                <p>GH₵150.00</p>
+                            </div>
+                        </div>
+                        <div class="qty-control">
+                            <button onclick="changeQty('grilled-steak', -1)">−</button>
+                            <span id="qty-grilled-steak">0</span>
+                            <button onclick="changeQty('grilled-steak', 1)">+</button>
+                        </div>
+                    </div>
+                    <div class="order-item">
+                        <div class="order-item-info">
+                            <span class="order-emoji">🐟</span>
+                            <div>
+                                <strong>Grilled Salmon</strong>
+                                <p>GH₵120.00</p>
+                            </div>
+                        </div>
+                        <div class="qty-control">
+                            <button onclick="changeQty('grilled-salmon', -1)">−</button>
+                            <span id="qty-grilled-salmon">0</span>
+                            <button onclick="changeQty('grilled-salmon', 1)">+</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="order-category">
+                    <h3>🍰 Desserts</h3>
+                    <div class="order-item">
+                        <div class="order-item-info">
+                            <span class="order-emoji">🍰</span>
+                            <div>
+                                <strong>Cheesecake</strong>
+                                <p>GH₵45.00</p>
+                            </div>
+                        </div>
+                        <div class="qty-control">
+                            <button onclick="changeQty('cheesecake', -1)">−</button>
+                            <span id="qty-cheesecake">0</span>
+                            <button onclick="changeQty('cheesecake', 1)">+</button>
+                        </div>
+                    </div>
+                    <div class="order-item">
+                        <div class="order-item-info">
+                            <span class="order-emoji">🍫</span>
+                            <div>
+                                <strong>Chocolate Lava Cake</strong>
+                                <p>GH₵50.00</p>
+                            </div>
+                        </div>
+                        <div class="qty-control">
+                            <button onclick="changeQty('chocolate-lava-cake', -1)">−</button>
+                            <span id="qty-chocolate-lava-cake">0</span>
+                            <button onclick="changeQty('chocolate-lava-cake', 1)">+</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="order-category">
+                    <h3>🥤 Drinks</h3>
+                    <div class="order-item">
+                        <div class="order-item-info">
+                            <span class="order-emoji">🥤</span>
+                            <div>
+                                <strong>Fresh Lemonade</strong>
+                                <p>GH₵25.00</p>
+                            </div>
+                        </div>
+                        <div class="qty-control">
+                            <button onclick="changeQty('fresh-lemonade', -1)">−</button>
+                            <span id="qty-fresh-lemonade">0</span>
+                            <button onclick="changeQty('fresh-lemonade', 1)">+</button>
+                        </div>
+                    </div>
+                    <div class="order-item">
+                        <div class="order-item-info">
+                            <span class="order-emoji">☕</span>
+                            <div>
+                                <strong>Cappuccino</strong>
+                                <p>GH₵28.00</p>
+                            </div>
+                        </div>
+                        <div class="qty-control">
+                            <button onclick="changeQty('cappuccino', -1)">−</button>
+                            <span id="qty-cappuccino">0</span>
+                            <button onclick="changeQty('cappuccino', 1)">+</button>
+                        </div>
+                    </div>
+                    <div class="order-item">
+                        <div class="order-item-info">
+                            <span class="order-emoji">🧃</span>
+                            <div>
+                                <strong>Fresh Juice</strong>
+                                <p>GH₵22.00</p>
+                            </div>
+                        </div>
+                        <div class="qty-control">
+                            <button onclick="changeQty('fresh-juice', -1)">−</button>
+                            <span id="qty-fresh-juice">0</span>
+                            <button onclick="changeQty('fresh-juice', 1)">+</button>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- ORDER SUMMARY + CHECKOUT -->
+            <div class="order-summary-box">
+                <h2>🧾 Your Order</h2>
+
+                <div id="orderSummary">
+                    <p class="empty-order">No items selected yet.<br>Add items from the menu.</p>
+                </div>
+
+                <div class="order-total">
+                    <strong>Total: <span id="orderTotal">GH₵0.00</span></strong>
+                </div>
+
+                <div class="order-details-form">
+                    <h3>Your Details</h3>
+                    <div class="form-group">
+                        <label>Full Name</label>
+                        <input type="text" id="orderName" placeholder="Your name" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Phone Number</label>
+                        <input type="tel" id="orderPhone" placeholder="0243867845" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Order Type</label>
+                        <select id="orderType">
+                            <option value="delivery">🚚 Delivery</option>
+                            <option value="pickup">🏃 Pickup</option>
+                            <option value="dinein">🪑 Dine In</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Delivery Address</label>
+                        <select id="savedAddrSelect" style="display:none; width:100%; padding:8px; border:2px solid #eee; border-radius:8px; margin-bottom:8px;">
+                            <option value="">-- Saved addresses --</option>
+                        </select>
+                        <textarea id="orderAddress" rows="2" placeholder="Enter delivery address"></textarea>
+                    </div>
+                    <div style="display:grid; grid-template-columns:1fr 1fr; gap:1rem;">
+                        <div class="form-group">
+                            <label>Delivery Date</label>
+                            <input type="date" id="deliveryDate">
+                        </div>
+                        <div class="form-group">
+                            <label>Delivery Time</label>
+                            <input type="time" id="deliveryTime">
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label>Promo Code</label>
+                        <div style="display:flex; gap:0.5rem;">
+                            <input type="text" id="promoCode" placeholder="Enter promo code" style="flex:1;">
+                            <button type="button" class="btn-sm btn-confirm" onclick="applyPromo()">Apply</button>
+                        </div>
+                        <small id="promoMsg" style="margin-top:4px; display:block;"></small>
+                    </div>
+                </div>
+
+                <!-- Order via WhatsApp -->
+                <button class="btn-whatsapp" id="orderBtn" onclick="orderViaWhatsApp()">
+                    📲 Place Order via WhatsApp
+                </button>
+
+                <div style="text-align:center; margin:0.8rem 0; color:var(--gray); font-size:0.9rem;">— or —</div>
+
+                <a href="payment.html" class="btn-primary" style="width:100%; text-align:center; display:block; background:#2ecc71; border-radius:30px; padding:14px;">
+                    💳 Pay with MoMo / Card
+                </a>
+
+                <div id="orderMessage" style="display:none; margin-top:1rem;"></div>
+
+                <p class="order-note">
+                    Your order is saved to our system and WhatsApp opens automatically to confirm.
+                </p>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- FLOATING ORDER BUTTON -->
+    <a href="order.html" class="whatsapp-float">🛒 Order Now</a>
+
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-brand">
+                <h3>🍽️ FreshEats</h3>
+                <p>Fresh food, great vibes, unforgettable taste.</p>
+            </div>
+            <div class="footer-links">
+                <h4>Quick Links</h4>
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="about.html">About</a></li>
+                    <li><a href="menu.html">Menu</a></li>
+                    <li><a href="order.html">Order Now</a></li>
+                    <li><a href="track.html">Track Order</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                </ul>
+            </div>
+            <div class="footer-contact">
+                <h4>Contact Us</h4>
+                <p>📍 Fiapre Notre Dam Road, Sunyani</p>
+                <p>📞 0243867845</p>
+                <p>✉️ lifeoftondah567@gmail.com</p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2024 FreshEats. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script src="js/main.js"></script>
+    <script src="js/order.js"></script>
+    <script>
+        if ('serviceWorker' in navigator) {
+            navigator.serviceWorker.register('/sw.js')
+                .then(() => console.log('SW registered'))
+                .catch(e => console.log('SW error', e));
+        }
+    </script>
+    <script src="js/ai-chat.js"></script>
+    <script src="js/chatbot.js"></script>
+</body>
+</html>

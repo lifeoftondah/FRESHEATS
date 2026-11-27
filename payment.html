@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="manifest" href="/manifest.json">
+    <meta name="theme-color" content="#e74c3c">
+    <meta name="apple-touch-icon" href="/icons/icon-192.png">
+    <title>FreshEats - Payment</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+    <nav class="navbar">
+        <div class="logo">🍽️ FreshEats</div>
+        <ul class="nav-links" id="navLinks">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="menu.html">Menu</a></li>
+            <li><a href="order.html">Order</a></li>
+            <li><a href="contact.html">Contact</a></li>
+        </ul>
+        <div class="hamburger" onclick="toggleMenu()">☰</div>
+    </nav>
+
+    <section class="page-header">
+        <h1>💳 Payment</h1>
+        <p>Choose your preferred payment method</p>
+    </section>
+
+    <section style="padding:3rem 5%; max-width:600px; margin:0 auto;">
+
+        <!-- ORDER SUMMARY -->
+        <div class="admin-section" id="paymentSummary">
+            <h2>Order Summary</h2>
+            <div id="summaryItems"><p style="color:var(--gray);">Loading order...</p></div>
+            <div style="border-top:2px solid var(--border); margin-top:1rem; padding-top:1rem;">
+                <div style="display:flex; justify-content:space-between; font-size:1.2rem; font-weight:800;">
+                    <span>Total</span>
+                    <span style="color:var(--primary);" id="payTotal">GH₵0.00</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- PAYMENT METHODS -->
+        <div class="admin-section">
+            <h2>Select Payment Method</h2>
+
+            <div class="payment-methods">
+
+                <!-- MOBILE MONEY -->
+                <div class="payment-card" onclick="selectPayment('momo', this)">
+                    <div class="payment-icon">📱</div>
+                    <div>
+                        <strong>Mobile Money</strong>
+                        <p>MTN MoMo, Vodafone Cash, AirtelTigo</p>
+                    </div>
+                    <div class="payment-check" id="check-momo">○</div>
+                </div>
+
+                <!-- CARD -->
+                <div class="payment-card" onclick="selectPayment('card', this)">
+                    <div class="payment-icon">💳</div>
+                    <div>
+                        <strong>Card Payment</strong>
+                        <p>Visa, Mastercard, Verve</p>
+                    </div>
+                    <div class="payment-check" id="check-card">○</div>
+                </div>
+
+                <!-- CASH -->
+                <div class="payment-card" onclick="selectPayment('cash', this)">
+                    <div class="payment-icon">💵</div>
+                    <div>
+                        <strong>Cash on Delivery</strong>
+                        <p>Pay when your food arrives</p>
+                    </div>
+                    <div class="payment-check" id="check-cash">○</div>
+                </div>
+
+            </div>
+
+            <!-- MOMO FORM -->
+            <div id="form-momo" class="payment-form" style="display:none;">
+                <h3>Mobile Money Details</h3>
+                <div class="form-group">
+                    <label>Network</label>
+                    <select id="momoNetwork">
+                        <option value="mtn">MTN Mobile Money</option>
+                        <option value="vodafone">Vodafone Cash</option>
+                        <option value="airteltigo">AirtelTigo Money</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Mobile Money Number</label>
+                    <input type="tel" id="momoNumber" placeholder="e.g. 0241234567">
+                </div>
+                <div class="form-group">
+                    <label>Account Name</label>
+                    <input type="text" id="momoName" placeholder="Name on MoMo account">
+                </div>
+            </div>
+
+            <!-- CARD FORM -->
+            <div id="form-card" class="payment-form" style="display:none;">
+                <h3>Card Details</h3>
+                <div class="form-group">
+                    <label>Card Number</label>
+                    <input type="text" id="cardNumber" placeholder="0000 0000 0000 0000" maxlength="19" oninput="formatCard(this)">
+                </div>
+                <div style="display:grid; grid-template-columns:1fr 1fr; gap:1rem;">
+                    <div class="form-group">
+                        <label>Expiry Date</label>
+                        <input type="text" id="cardExpiry" placeholder="MM/YY" maxlength="5">
+                    </div>
+                    <div class="form-group">
+                        <label>CVV</label>
+                        <input type="text" id="cardCvv" placeholder="123" maxlength="3">
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label>Cardholder Name</label>
+                    <input type="text" id="cardName" placeholder="Name on card">
+                </div>
+            </div>
+
+            <!-- CASH INFO -->
+            <div id="form-cash" class="payment-form" style="display:none;">
+                <div style="background:#d4edda; padding:1rem; border-radius:8px; color:#155724;">
+                    ✅ <strong>Cash on Delivery selected.</strong><br>
+                    Pay with exact cash when your order arrives. Our delivery person will have change for amounts up to GH₵200.
+                </div>
+            </div>
+
+            <button class="btn-primary" style="width:100%; margin-top:1.5rem;" onclick="processPayment()" id="payBtn">
+                💳 Complete Payment
+            </button>
+
+            <div id="paymentMsg" style="display:none; margin-top:1rem;"></div>
+        </div>
+
+        <div style="text-align:center; margin-top:1rem;">
+            <a href="order.html" style="color:var(--gray);">← Back to Order</a>
+        </div>
+
+    </section>
+
+    <script src="js/main.js"></script>
+    <script>
+        let selectedPayment = null;
+
+        // Load pending order from localStorage
+        window.addEventListener('DOMContentLoaded', () => {
+            const orders = JSON.parse(localStorage.getItem('fresheats_orders') || '[]');
+            const latest = orders[0];
+            if (latest) {
+                const items = latest.items || [];
+                let html = '';
+                items.forEach(i => {
+                    html += `<div style="display:flex; justify-content:space-between; padding:0.5rem 0; border-bottom:1px solid #eee;">
+                        <span>${i.name} × ${i.qty}</span>
+                        <span>GH₵${i.subtotal?.toFixed(2) || '0.00'}</span>
+                    </div>`;
+                });
+                document.getElementById('summaryItems').innerHTML = html || '<p>No items found.</p>';
+                document.getElementById('payTotal').textContent = `GH₵${(latest.totalAmount || 0).toFixed(2)}`;
+            } else {
+                document.getElementById('summaryItems').innerHTML = '<p style="color:var(--gray);">No pending order. <a href="order.html">Place an order first.</a></p>';
+            }
+        });
+
+        function selectPayment(method, el) {
+            selectedPayment = method;
+            document.querySelectorAll('.payment-card').forEach(c => c.classList.remove('selected'));
+            document.querySelectorAll('.payment-form').forEach(f => f.style.display = 'none');
+            document.querySelectorAll('.payment-check').forEach(c => c.textContent = '○');
+            el.classList.add('selected');
+            document.getElementById('form-' + method).style.display = 'block';
+            document.getElementById('check-' + method).textContent = '✅';
+        }
+
+        function formatCard(input) {
+            let val = input.value.replace(/\D/g, '').substring(0, 16);
+            input.value = val.replace(/(.{4})/g, '$1 ').trim();
+        }
+
+        async function processPayment() {
+            if (!selectedPayment) { showPayMsg('Please select a payment method.', 'error'); return; }
+
+            const orders = JSON.parse(localStorage.getItem('fresheats_orders') || '[]');
+            const latest = orders[0];
+            if (!latest) { showPayMsg('No order found.', 'error'); return; }
+
+            const btn = document.getElementById('payBtn');
+            btn.disabled = true; btn.textContent = '⏳ Processing...';
+
+            // Simulate payment processing (2 seconds)
+            await new Promise(r => setTimeout(r, 2000));
+
+            // Mark order as paid
+            orders[0].status      = 'confirmed';
+            orders[0].paymentMethod = selectedPayment;
+            orders[0].paidAt      = new Date().toLocaleString();
+            localStorage.setItem('fresheats_orders', JSON.stringify(orders));
+
+            // Show success
+            document.getElementById('paymentSummary').innerHTML = `
+                <div style="text-align:center; padding:2rem;">
+                    <div style="font-size:4rem;">✅</div>
+                    <h2 style="color:#28a745; margin:1rem 0;">Payment Successful!</h2>
+                    <p>Your order <strong>#${latest.id}</strong> has been confirmed.</p>
+                    <p style="color:var(--gray); margin:0.5rem 0;">We'll prepare your food right away!</p>
+                    <div style="margin-top:1.5rem; display:flex; gap:1rem; justify-content:center; flex-wrap:wrap;">
+                        <a href="track.html?id=${latest.id}" class="btn-primary">📍 Track Order</a>
+                        <a href="index.html" class="btn-secondary">🏠 Home</a>
+                    </div>
+                </div>`;
+            document.querySelector('.admin-section:nth-child(2)').style.display = 'none';
+        }
+
+        function showPayMsg(msg, type) {
+            const el = document.getElementById('paymentMsg');
+            el.textContent = msg; el.style.display = 'block';
+            el.className = type === 'error' ? 'form-error' : 'form-success';
+        }
+
+        if ('serviceWorker' in navigator) navigator.serviceWorker.register('/sw.js');
+    </script>
+</body>
+</html>

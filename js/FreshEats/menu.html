@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="manifest" href="/manifest.json">
+    <meta name="theme-color" content="#e74c3c">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="default">
+    <meta name="apple-mobile-web-app-title" content="FreshEats">
+    <link rel="apple-touch-icon" href="/icons/icon-192.png">
+    <title>FreshEats - Menu</title>
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+        /* ── Menu card with real photo ── */
+        .menu-item {
+            display: flex;
+            flex-direction: column;
+            background: white;
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            overflow: hidden;
+            transition: box-shadow 0.3s, transform 0.3s;
+        }
+        .menu-item:hover { box-shadow: 0 8px 25px rgba(0,0,0,0.12); transform: translateY(-4px); }
+
+        .menu-item-img {
+            width: 100%;
+            height: 180px;
+            object-fit: cover;
+        }
+        .menu-item-img-placeholder {
+            width: 100%;
+            height: 180px;
+            background: linear-gradient(135deg, #fff5f5, #fce4e4);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 4rem;
+        }
+        .menu-info {
+            padding: 1rem 1.2rem 1.2rem;
+        }
+        .menu-info h3 { margin-bottom: 0.3rem; font-size: 1.05rem; }
+        .menu-info p  { color: var(--gray); font-size: 0.88rem; margin-bottom: 0.6rem; }
+        .menu-info .price { color: var(--primary); font-weight: 700; font-size: 1.1rem; }
+
+        /* ── Google Map section ── */
+        .map-section {
+            padding: 3rem 5%;
+            background: var(--light);
+            text-align: center;
+        }
+        .map-section h2 {
+            font-size: 1.8rem;
+            margin-bottom: 0.5rem;
+            color: var(--dark);
+        }
+        .map-section p {
+            color: var(--gray);
+            margin-bottom: 1.5rem;
+        }
+        .map-wrapper {
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+            max-width: 900px;
+            margin: 0 auto;
+        }
+        .map-wrapper iframe {
+            width: 100%;
+            height: 380px;
+            border: none;
+            display: block;
+        }
+        .map-directions-btn {
+            display: inline-block;
+            margin-top: 1rem;
+            background: var(--primary);
+            color: white;
+            padding: 12px 28px;
+            border-radius: 30px;
+            font-weight: 600;
+            text-decoration: none;
+            transition: background 0.3s, transform 0.2s;
+        }
+        .map-directions-btn:hover { background: #c0392b; transform: translateY(-2px); }
+    </style>
+</head>
+<body>
+
+    <nav class="navbar">
+        <div class="logo">🍽️ FreshEats</div>
+        <ul class="nav-links" id="navLinks">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="about.html">About</a></li>
+            <li><a href="menu.html" class="active">Menu</a></li>
+            <li><a href="gallery.html">Gallery</a></li>
+            <li><a href="pricing.html">Pricing</a></li>
+            <li><a href="contact.html">Contact</a></li>
+        </ul>
+        <div class="hamburger" onclick="toggleMenu()">☰</div>
+    </nav>
+
+    <section class="page-header">
+        <h1>Our Menu</h1>
+        <p>Fresh Ghanaian favourites, made with love</p>
+        <!-- SEARCH BAR -->
+        <div class="menu-search-bar">
+            <input type="text" id="menuSearch" placeholder="🔍 Search dishes..." oninput="searchMenu(this.value)">
+        </div>
+    </section>
+
+    <section class="menu-section">
+        <div class="menu-filter">
+            <button class="filter-btn active" onclick="filterMenu('all', this)">All</button>
+            <button class="filter-btn" onclick="filterMenu('mains', this)">Main Dishes</button>
+            <button class="filter-btn" onclick="filterMenu('sides', this)">Sides</button>
+            <button class="filter-btn" onclick="filterMenu('drinks', this)">Drinks</button>
+        </div>
+
+        <div class="menu-grid" id="menuGrid">
+
+            <!-- ── MAIN DISHES ── -->
+            <div class="menu-item" data-category="mains">
+                <img class="menu-item-img" src="images/fried-rice.jpg"
+                     onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+                     alt="Fried Rice">
+                <div class="menu-item-img-placeholder" style="display:none;">🍚</div>
+                <div class="menu-info">
+                    <h3>Fried Rice</h3>
+                    <p>Stir-fried rice with mixed vegetables &amp; egg, served with chicken</p>
+                    <span class="price">From GH₵40</span>
+                </div>
+            </div>
+
+            <div class="menu-item" data-category="mains">
+                <img class="menu-item-img" src="images/jollof-rice.jpg"
+                     onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+                     alt="Jollof Rice">
+                <div class="menu-item-img-placeholder" style="display:none;">🍛</div>
+                <div class="menu-info">
+                    <h3>Jollof Rice</h3>
+                    <p>Rich tomato-based party jollof served with chicken</p>
+                    <span class="price">From GH₵40</span>
+                </div>
+            </div>
+
+            <div class="menu-item" data-category="mains">
+                <img class="menu-item-img" src="images/plain-rice.jpg"
+                     onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+                     alt="Plain Rice & Stew">
+                <div class="menu-item-img-placeholder" style="display:none;">🍽️</div>
+                <div class="menu-info">
+                    <h3>Plain Rice &amp; Stew</h3>
+                    <p>Steamed white rice with rich tomato stew &amp; chicken</p>
+                    <span class="price">From GH₵40</span>
+                </div>
+            </div>
+
+            <div class="menu-item" data-category="mains">
+                <img class="menu-item-img" src="images/fufu.jpg"
+                     onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+                     alt="Fufu with Light Soup">
+                <div class="menu-item-img-placeholder" style="display:none;">🫕</div>
+                <div class="menu-info">
+                    <h3>Fufu with Light Soup</h3>
+                    <p>Freshly pounded fufu in spicy light soup with meat</p>
+                    <span class="price">From GH₵15</span>
+                </div>
+            </div>
+
+            <!-- ── SIDES / SNACKS ── -->
+            <div class="menu-item" data-category="sides">
+                <img class="menu-item-img" src="images/chicken-wings.jpg"
+                     onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+                     alt="Chicken Wings">
+                <div class="menu-item-img-placeholder" style="display:none;">🍗</div>
+                <div class="menu-info">
+                    <h3>Chicken Wings (Bucket)</h3>
+                    <p>A full bucket of seasoned, freshly fried chicken wings</p>
+                    <span class="price">GH₵65</span>
+                </div>
+            </div>
+
+            <div class="menu-item" data-category="sides">
+                <img class="menu-item-img" src="images/yam-chips.jpg"
+                     onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+                     alt="Yam Chips">
+                <div class="menu-item-img-placeholder" style="display:none;">🍟</div>
+                <div class="menu-info">
+                    <h3>Yam Chips</h3>
+                    <p>Crispy fried yam chips served with your choice of sauce</p>
+                    <span class="price">From GH₵25</span>
+                </div>
+            </div>
+
+            <!-- ── DRINKS ── -->
+            <div class="menu-item" data-category="drinks">
+                <img class="menu-item-img" src="images/boba-tea.jpg"
+                     onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+                     alt="Boba Tea">
+                <div class="menu-item-img-placeholder" style="display:none;">🧋</div>
+                <div class="menu-info">
+                    <h3>Boba Tea</h3>
+                    <p>Creamy milk tea loaded with chewy tapioca pearls</p>
+                    <span class="price">GH₵70</span>
+                </div>
+            </div>
+
+            <div class="menu-item" data-category="drinks">
+                <div class="menu-item-img-placeholder">🥤</div>
+                <div class="menu-info">
+                    <h3>Soft Drinks</h3>
+                    <p>Coca-Cola, Malt, Multi Fruit, Kalypoo, Wheat Drink &amp; Wine</p>
+                    <span class="price">From GH₵7</span>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- ── GOOGLE MAP LOCATION ── -->
+    <section class="map-section">
+        <h2>📍 Find Us</h2>
+        <p>Fiapre Notre Dam Road, Sunyani, Bono Region, Ghana</p>
+        <div class="map-wrapper">
+            <iframe
+                src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3962.4!2d-2.3278!3d7.3349!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zN8KwMjAnMDUuNiJOIDLCsDE5JzQwLjEiVw!5e0!3m2!1sen!2sgh!4v1691000000000!5m2!1sen!2sgh"
+                allowfullscreen=""
+                loading="lazy"
+                referrerpolicy="no-referrer-when-downgrade"
+                title="Tondah Fresh Eats Location – Sunyani">
+            </iframe>
+        </div>
+        <a href="https://www.google.com/maps/search/Tondah+Fresh+Eats+Sunyani+Ghana"
+           target="_blank" rel="noopener" class="map-directions-btn">
+            🗺️ Get Directions
+        </a>
+    </section>
+
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-brand">
+                <h3>🍽️ FreshEats</h3>
+                <p>Fresh food, great vibes, unforgettable taste.</p>
+            </div>
+            <div class="footer-links">
+                <h4>Quick Links</h4>
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="about.html">About</a></li>
+                    <li><a href="menu.html">Menu</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                </ul>
+            </div>
+            <div class="footer-contact">
+                <h4>Contact Us</h4>
+                <p>📍 Fiapre Notre Dam Road, Sunyani</p>
+                <p>📞 0500247571</p>
+                <p>✉️ lifeoftondah567@gmail.com</p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2024 FreshEats. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <!-- FLOATING ORDER BUTTON -->
+    <a href="order.html" class="whatsapp-float">🛒 Order Now</a>
+
+    <script src="js/main.js"></script>
+    <script>
+        if ('serviceWorker' in navigator) {
+            navigator.serviceWorker.register('/sw.js')
+                .then(() => console.log('SW registered'))
+                .catch(e => console.log('SW error', e));
+        }
+    </script>
+    <script src="js/chatbot.js"></script>
+</body>
+</html>

@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="manifest" href="/manifest.json">
+    <meta name="theme-color" content="#e74c3c">
+    <meta name="apple-touch-icon" href="/icons/icon-192.png">
+    <title>FreshEats - Track Order</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+    <nav class="navbar">
+        <div class="logo">🍽️ FreshEats</div>
+        <ul class="nav-links" id="navLinks">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="menu.html">Menu</a></li>
+            <li><a href="profile.html">My Account</a></li>
+        </ul>
+        <div class="hamburger" onclick="toggleMenu()">☰</div>
+    </nav>
+
+    <section class="page-header">
+        <h1>📍 Track Your Order</h1>
+        <p>Real-time order status updates</p>
+    </section>
+
+    <section style="padding:3rem 5%; max-width:700px; margin:0 auto;">
+
+        <!-- Search by order ID -->
+        <div class="admin-section" style="margin-bottom:2rem;">
+            <h3>Enter Order ID</h3>
+            <div style="display:flex; gap:1rem; margin-top:1rem;">
+                <input type="text" id="trackInput" placeholder="e.g. FE-123456" style="flex:1; padding:10px; border:2px solid #eee; border-radius:8px; font-size:1rem;">
+                <button class="btn-primary" onclick="trackOrder()">Track</button>
+            </div>
+        </div>
+
+        <div id="trackContainer"></div>
+
+    </section>
+
+    <a href="order.html" class="whatsapp-float">🛒 Order Now</a>
+
+    <script src="js/main.js"></script>
+    <script src="js/user.js"></script>
+    <script>
+        // Auto-load from URL param
+        window.addEventListener('DOMContentLoaded', () => {
+            const params  = new URLSearchParams(window.location.search);
+            const orderId = params.get('id');
+            if (orderId) {
+                document.getElementById('trackInput').value = orderId;
+                loadTrackOrder();
+            }
+        });
+
+        function trackOrder() {
+            const id = document.getElementById('trackInput').value.trim();
+            if (!id) return;
+            history.replaceState(null, '', `track.html?id=${id}`);
+            loadTrackOrder();
+        }
+
+        if ('serviceWorker' in navigator) navigator.serviceWorker.register('/sw.js');
+    </script>
+    <script src="js/ai-chat.js"></script>
+    <script src="js/chatbot.js"></script>
+</body>
+</html>
